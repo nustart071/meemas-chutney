@@ -1,0 +1,63 @@
+---
+import type { Art } from '../data/site';
+interface Props { name: string; art: Art; label: string; ink: string; id: string }
+const { name, art, label, ink, id } = Astro.props;
+const size = name.length > 8 ? 21 : 34;
+---
+<svg viewBox="0 0 240 330" role="img" aria-label={`Can of Meema's ${name.toLowerCase()} chutney`}>
+  <defs>
+    <linearGradient id={`${id}-metal`}>
+      <stop offset="0" stop-color="#a9afb4" /><stop offset=".25" stop-color="#fbfcfc" />
+      <stop offset=".6" stop-color="#cdd2d5" /><stop offset="1" stop-color="#7f878d" />
+    </linearGradient>
+    <linearGradient id={`${id}-shade`}>
+      <stop offset="0" stop-color="#000" stop-opacity=".22" /><stop offset=".2" stop-color="#fff" stop-opacity=".2" />
+      <stop offset=".45" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#1a0010" stop-opacity=".42" />
+    </linearGradient>
+    <clipPath id={`${id}-body`}><path d="M20 58Q120 90 220 58V276Q120 308 20 276Z" /></clipPath>
+  </defs>
+  <path d="M16 38V286Q120 324 224 286V38Z" fill={`url(#${id}-metal)`} />
+  <g clip-path={`url(#${id}-body)`}>
+    <rect width="240" height="330" fill={label} />
+    <path d="M20 68Q120 100 220 68M20 266Q120 298 220 266" fill="none" stroke={ink} stroke-width="3" />
+    <ellipse cx="120" cy="188" rx="76" ry="52" fill={ink} opacity=".16" />
+    {art === 'mango' && (
+      <g transform="translate(12 25) scale(.9)">
+        <path d="M74 200C62 158 104 134 142 146C182 158 184 202 152 220C122 236 84 232 74 200Z" fill="#ffb81c" />
+        <path d="M182 178C180 214 150 236 112 230C150 222 172 206 170 162C178 166 182 172 182 178Z" fill="#f2711c" />
+        <path d="M90 184C92 166 106 156 122 156" fill="none" stroke="#fff0b8" stroke-width="7" stroke-linecap="round" />
+        <path d="M134 147C132 138 134 132 140 126" fill="none" stroke="#5a2b14" stroke-width="6" stroke-linecap="round" />
+        <path d="M140 134C154 114 184 118 194 134C176 146 154 148 140 134Z" fill="#5fae3b" />
+        <path d="M142 134Q168 126 192 134" fill="none" stroke="#2f7a2a" stroke-width="2.5" />
+      </g>
+    )}
+    {art === 'tamarind' && (
+      <g transform="translate(12 25) scale(.9)">
+        <path d="M58 184C54 160 80 152 88 168C98 152 124 156 124 174C138 164 158 176 154 192C172 188 182 208 168 218C158 226 146 220 142 212C128 220 114 212 112 200C98 206 86 200 84 190C74 196 62 194 58 184Z" fill="#a5612c" />
+        <path d="M60 188C66 196 76 196 84 190C86 200 98 206 112 200C114 212 128 220 142 212C146 220 158 226 168 218C174 214 176 208 174 202C168 210 158 210 150 202C136 208 124 202 120 190C106 196 94 192 90 180C80 188 66 190 60 188Z" fill="#6f3515" />
+        <path d="M68 172Q74 164 81 168M98 170Q107 163 115 170" fill="none" stroke="#e0a368" stroke-width="5" stroke-linecap="round" />
+        <ellipse cx="154" cy="160" rx="27" ry="15" transform="rotate(24 154 160)" fill="#4a1512" />
+        <path d="M138 151Q150 146 162 155" fill="none" stroke="#b5553c" stroke-width="5" stroke-linecap="round" />
+      </g>
+    )}
+    {art === 'tomato' && (
+      <g transform="translate(12 25) scale(.9)">
+        <path d="M120 146C160 132 184 158 178 190C172 222 146 234 120 230C94 234 68 222 62 190C56 158 80 132 120 146Z" fill="#e2321f" />
+        <path d="M172 160C186 206 150 240 104 230C150 224 172 200 164 150Z" fill="#a81616" />
+        <path d="M78 184C78 168 86 160 96 158" fill="none" stroke="#ffb09a" stroke-width="7" stroke-linecap="round" />
+        <path d="M120 150L88 140L108 138L102 122L120 134L142 120L134 138L156 144L132 148L126 164Z" fill="#3f8f35" />
+      </g>
+    )}
+    <text x="120" y="121" text-anchor="middle" fill={ink} font-size="33" class="t">Meema's</text>
+    <text x="120" y="266" text-anchor="middle" fill={ink} font-size={size} class="t">{name}</text>
+    <rect width="240" height="330" fill={`url(#${id}-shade)`} />
+  </g>
+  <ellipse cx="120" cy="38" rx="104" ry="25" fill={`url(#${id}-metal)`} />
+  <ellipse cx="120" cy="38" rx="93" ry="20" fill="#8f979c" />
+  <ellipse cx="120" cy="40" rx="91" ry="18" fill="#dde1e3" />
+  <ellipse cx="120" cy="41" rx="70" ry="12.5" fill="none" stroke="#a5adb2" stroke-width="2.5" />
+</svg>
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  .t { font-family: 'Shrikhand', Georgia, serif; }
+</style>

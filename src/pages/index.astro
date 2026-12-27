@@ -1,0 +1,194 @@
+---
+import Base from '../layouts/Base.astro';
+import Can from '../components/Can.astro';
+import { site, social, markets, sampleMenu, flavors, orderForm } from '../data/site';
+const links = Object.entries({ Instagram: social.instagram, Facebook: social.facebook, TikTok: social.tiktok }).filter(([, url]) => url);
+const f = orderForm.fields;
+---
+<Base title="Meema's Chutney | Order by the can">
+  <a class="skip" href="#order">Skip to the order form</a>
+  <header class="top">
+    <a class="logo" href="#top">Meema's</a>
+    <nav aria-label="Main">
+      <a href="#flavors">Flavors</a>
+      <a href="#markets">Markets</a>
+      <a class="btn small" href="#order">Order<span id="count"></span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero band">
+      <div class="words">
+        <h1>{site.name}</h1>
+        <p>Pick your cans now and pay nothing today. We'll get in touch to confirm the price and pickup.</p>
+        <a class="btn" href="#order">Start an order</a>
+      </div>
+      <div class="cans">
+        {flavors.slice(0, 3).map((x) => <div><Can {...x} id={`hero-${x.id}`} /></div>)}
+      </div>
+    </section>
+
+    <section id="flavors" class="flavors" aria-labelledby="flavors-h">
+      <div class="band intro">
+        <h2 id="flavors-h">{sampleMenu ? 'What we might be canning' : 'What we’re canning'}</h2>
+        {sampleMenu && <p>This is a sample menu while we settle on the first batch. Sizes and prices are still to come.</p>}
+      </div>
+      <div class="fields">
+        {flavors.map((x) => (
+          <article style={`background:${x.field};color:${x.text}`}>
+            <div class="one"><Can {...x} id={`menu-${x.id}`} /></div>
+            <h3>{x.name}</h3>
+            <p>{x.about}<br />{x.goodWith}</p>
+            <a class="btn line" href="#order" data-add={x.id}>Add {x.name.toLowerCase()}</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="how band" aria-labelledby="how-h">
+      <h2 id="how-h">How ordering works</h2>
+      <ol>
+        <li><h3>Tell us what you'd like</h3><p>Choose your cans and leave your details. It's a request, so there's nothing to pay.</p></li>
+        <li><h3>We get in touch</h3><p>We'll confirm the price, what's available and when it will be ready.</p></li>
+        <li><h3>Get your chutney</h3><p>We'll arrange pickup or delivery with you before you pay.</p></li>
+      </ol>
+    </section>
+
+    <section id="order" class="order band" aria-labelledby="order-h">
+      <div>
+        <h2 id="order-h">Order your cans</h2>
+        <p>No payment now. You can change or cancel when we contact you.</p>
+        <p>Have a food allergy? Put it in the notes so we can go over the ingredients with you first.</p>
+      </div>
+      <form id="form" action={orderForm.action} method="post" novalidate>
+        <fieldset>
+          <legend>How many of each?</legend>
+          {flavors.map((x) => (
+            <div class="row">
+              <label for={`q-${x.id}`}><i style={`background:${x.label}`}></i>{x.name}</label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label={`One less ${x.name}`}>−</button>
+                <input id={`q-${x.id}`} data-flavor={x.name} type="number" inputmode="numeric" min="0" max="99" value="0" />
+                <button type="button" data-step="1" aria-label={`One more ${x.name}`}>+</button>
+              </div>
+            </div>
+          ))}
+          <p class="err" id="e-order"></p>
+        </fieldset>
+        <div class="pair">
+          <p><label for="name">Name</label><input id="name" name={f.name} autocomplete="name" required maxlength="100" aria-describedby="e-name" /><span class="err" id="e-name"></span></p>
+          <p><label for="email">Email</label><input id="email" name={f.email} type="email" autocomplete="email" required maxlength="200" aria-describedby="e-email" /><span class="err" id="e-email"></span></p>
+          <p><label for="phone">Phone (optional)</label><input id="phone" name={f.phone} type="tel" autocomplete="tel" maxlength="40" /></p>
+          <p><label for="area">Town or ZIP</label><input id="area" name={f.area} autocomplete="postal-code" required maxlength="100" aria-describedby="e-area" /><span class="err" id="e-area"></span></p>
+        </div>
+        <p><label for="found">How did you find us? (optional)</label>
+          <select id="found" name={f.foundUs}>
+            <option value="">Choose one</option>
+            <option>Farmers market</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>Friend or family</option><option>Somewhere else</option>
+          </select></p>
+        <p><label for="notes">Notes or allergies (optional)</label><textarea id="notes" name={f.notes} rows="3" maxlength="1000"></textarea></p>
+        <p class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off" /></p>
+        <button class="btn" id="send" type="submit">Send order request</button>
+        <p class="err" id="e-send" role="alert"></p>
+        <p class="fine">We use your details only to handle your order. They're stored with Google.</p>
+        <noscript><p>The order form needs JavaScript turned on in your browser.</p></noscript>
+      </form>
+      <div id="done" hidden tabindex="-1">
+        <h3>Thank you, your request is in</h3>
+        <p id="summary"></p>
+        <p>We'll contact you about price, timing and pickup.</p>
+        <button class="btn" id="again" type="button">Send another request</button>
+      </div>
+    </section>
+
+    <section id="markets" class="markets band" aria-labelledby="markets-h">
+      <h2 id="markets-h">Find us at the market</h2>
+      {markets.length ? (
+        <ul>{markets.map((m) => <li><strong>{m.day}</strong><span>{m.time}</span><span>{m.place}</span></li>)}</ul>
+      ) : (
+        <p>We're planning our first farmers market dates and will post them here. Until then, <a href="#order">send an order request</a>.</p>
+      )}
+      {links.length > 0 && <p class="links">{links.map(([name, url]) => <a href={url}>{name}</a>)}</p>}
+    </section>
+  </main>
+
+  <footer class="band"><span class="logo">Meema's</span><span>© {new Date().getFullYear()} {site.name}</span></footer>
+</Base>
+
+<script>
+  import { orderForm } from '../data/site';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('form');
+  const send = $<HTMLButtonElement>('send');
+  const qtys = [...form.querySelectorAll<HTMLInputElement>('[data-flavor]')];
+  const clamp = (v: string | number) => Math.min(99, Math.max(0, Math.floor(Number(v)) || 0));
+  const say = (id: string, text: string) => { $(`e-${id}`).textContent = text; };
+
+  function count() {
+    const n = qtys.reduce((sum, q) => sum + clamp(q.value), 0);
+    $('count').textContent = n ? `(${n})` : '';
+    if (n) say('order', '');
+    return n;
+  }
+  function setQty(q: HTMLInputElement, v: number) { q.value = String(clamp(v)); count(); }
+
+  form.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-step]');
+    if (!b) return;
+    const q = b.parentElement!.querySelector('input')!;
+    setQty(q, clamp(q.value) + Number(b.dataset.step));
+  });
+  qtys.forEach((q) => {
+    q.addEventListener('input', count);
+    q.addEventListener('change', () => setQty(q, clamp(q.value)));
+  });
+  document.querySelectorAll<HTMLElement>('[data-add]').forEach((a) =>
+    a.addEventListener('click', () => {
+      const q = $<HTMLInputElement>(`q-${a.dataset.add}`);
+      setQty(q, clamp(q.value) + 1);
+    }));
+
+  function check() {
+    let first: HTMLElement | undefined;
+    if (!count()) { say('order', 'Choose at least one can.'); first = qtys[0]; }
+    for (const [id, text] of [['name', 'Enter your name.'], ['email', 'Enter an email like name@example.com.'], ['area', 'Enter your town or ZIP.']]) {
+      const el = $<HTMLInputElement>(id);
+      el.value = el.value.trim();
+      const bad = !el.checkValidity();
+      el.setAttribute('aria-invalid', String(bad));
+      say(id, bad ? text : '');
+      if (bad) first ??= el;
+    }
+    first?.focus();
+    return !first;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    say('send', '');
+    if (send.disabled || !check()) return;
+    const order = qtys.filter((q) => clamp(q.value)).map((q) => `${q.dataset.flavor} x ${clamp(q.value)}`).join(', ');
+    const body = new URLSearchParams();
+    new FormData(form).forEach((v, k) => body.append(k, String(v)));
+    body.append(orderForm.fields.order, order);
+    send.disabled = true;
+    send.textContent = 'Sending…';
+    try {
+      // Google doesn't let other sites read its reply, so only a failed connection is detectable.
+      if (!$<HTMLInputElement>('website').value) await fetch(orderForm.action, { method: 'POST', mode: 'no-cors', body });
+      $('summary').textContent = `You asked for: ${order}.`;
+      form.reset();
+      count();
+      form.hidden = true;
+      $('done').hidden = false;
+      $('done').focus();
+    } catch {
+      say('send', "Your request didn't go through. Check your connection and try again.");
+    } finally {
+      send.disabled = false;
+      send.textContent = 'Send order request';
+    }
+  });
+  $('again').addEventListener('click', () => { $('done').hidden = true; form.hidden = false; qtys[0].focus(); });
+  count();
+</script>
