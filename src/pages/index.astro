@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Bottle from '../components/Bottle.astro';
-import { site, social, markets, sampleMenu, flavors, orderForm } from '../data/site';
+import { site, social, markets, menuNote, flavors, orderForm } from '../data/site';
 const links = Object.entries({ Instagram: social.instagram, Facebook: social.facebook, TikTok: social.tiktok }).filter(([, url]) => url);
 const f = orderForm.fields;
 ---
@@ -30,8 +30,8 @@ const f = orderForm.fields;
 
     <section id="flavors" class="flavors" aria-labelledby="flavors-h">
       <div class="band intro">
-        <h2 id="flavors-h">{sampleMenu ? 'What we might be bottling' : 'What we’re bottling'}</h2>
-        {sampleMenu && <p>This is a sample menu while we settle on the first batch. Sizes and prices are still to come.</p>}
+        <h2 id="flavors-h">What we’re bottling</h2>
+        {menuNote && <p>{menuNote}</p>}
       </div>
       <div class="fields">
         {flavors.map((x) => (

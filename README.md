@@ -6,7 +6,7 @@ Every push to `main` publishes the site: https://nustart071.github.io/meemas-chu
 ## Changing the site
 
 Flavors, market dates and social links are all in `src/data/site.ts`.
-Set `sampleMenu` to `false` there once the menu is final.
+Once sizes and prices are set, update `menuNote` there.
 
 ## Orders
 

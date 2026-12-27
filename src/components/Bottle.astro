@@ -2,65 +2,75 @@
 import type { Art } from '../data/site';
 interface Props { name: string; art: Art; label: string; ink: string; chutney: string; id: string }
 const { name, art, label, ink, chutney, id } = Astro.props;
-const size = name.length > 8 ? 21 : 34;
-const glass = 'M90 52H150V84C150 108 206 112 206 152V362Q206 384 184 384H56Q34 384 34 362V152C34 112 90 108 90 84Z';
+const glass = 'M25 86V178C25 218 38 238 58 248L60 262Q120 280 180 262L182 248C202 238 215 218 215 178V86Z';
 ---
-<svg viewBox="28 0 184 390" role="img" aria-label={`Bottle of Meema's ${name.toLowerCase()} chutney`}>
+<svg viewBox="10 4 220 274" role="img" aria-label={`Bottle of Meema's ${name.toLowerCase()} chutney`}>
   <defs>
     <linearGradient id={`${id}-shade`}>
-      <stop offset="0" stop-color="#1a0010" stop-opacity=".3" /><stop offset=".18" stop-color="#fff" stop-opacity=".16" />
-      <stop offset=".45" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#1a0010" stop-opacity=".45" />
+      <stop offset="0" stop-color="#1a0010" stop-opacity=".28" /><stop offset=".16" stop-color="#fff" stop-opacity=".2" />
+      <stop offset=".45" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#1a0010" stop-opacity=".4" />
+    </linearGradient>
+    <linearGradient id={`${id}-lid`}>
+      <stop offset="0" stop-color="#d9c9a8" /><stop offset=".2" stop-color="#fffaf0" />
+      <stop offset=".6" stop-color="#f1e6cf" /><stop offset="1" stop-color="#bfae8c" />
     </linearGradient>
     <clipPath id={`${id}-glass`}><path d={glass} /></clipPath>
-    <clipPath id={`${id}-label`}><path d="M10 58Q120 86 230 58V276Q120 304 10 276Z" /></clipPath>
   </defs>
-  <path d={glass} fill="#f3ead8" />
+  <path d={glass} fill="#dfe9e6" />
   <g clip-path={`url(#${id}-glass)`}>
-    <path d="M30 86Q120 98 210 86V390H30Z" fill={chutney} />
-    <g transform="translate(19 92) scale(.84)">
-      <g clip-path={`url(#${id}-label)`}>
-        <rect width="240" height="330" fill={label} />
-        <path d="M10 68Q120 96 230 68M10 266Q120 294 230 266" fill="none" stroke={ink} stroke-width="3" />
-        <ellipse cx="120" cy="188" rx="76" ry="52" fill={ink} opacity=".16" />
-        {art === 'mango' && (
-          <g transform="translate(12 25) scale(.9)">
-            <path d="M74 200C62 158 104 134 142 146C182 158 184 202 152 220C122 236 84 232 74 200Z" fill="#ffb81c" />
-            <path d="M182 178C180 214 150 236 112 230C150 222 172 206 170 162C178 166 182 172 182 178Z" fill="#f2711c" />
-            <path d="M90 184C92 166 106 156 122 156" fill="none" stroke="#fff0b8" stroke-width="7" stroke-linecap="round" />
-            <path d="M134 147C132 138 134 132 140 126" fill="none" stroke="#5a2b14" stroke-width="6" stroke-linecap="round" />
-            <path d="M140 134C154 114 184 118 194 134C176 146 154 148 140 134Z" fill="#5fae3b" />
-            <path d="M142 134Q168 126 192 134" fill="none" stroke="#2f7a2a" stroke-width="2.5" />
-          </g>
-        )}
-        {art === 'tamarind' && (
-          <g transform="translate(12 25) scale(.9)">
-            <path d="M58 184C54 160 80 152 88 168C98 152 124 156 124 174C138 164 158 176 154 192C172 188 182 208 168 218C158 226 146 220 142 212C128 220 114 212 112 200C98 206 86 200 84 190C74 196 62 194 58 184Z" fill="#a5612c" />
-            <path d="M60 188C66 196 76 196 84 190C86 200 98 206 112 200C114 212 128 220 142 212C146 220 158 226 168 218C174 214 176 208 174 202C168 210 158 210 150 202C136 208 124 202 120 190C106 196 94 192 90 180C80 188 66 190 60 188Z" fill="#6f3515" />
-            <path d="M68 172Q74 164 81 168M98 170Q107 163 115 170" fill="none" stroke="#e0a368" stroke-width="5" stroke-linecap="round" />
-            <ellipse cx="154" cy="160" rx="27" ry="15" transform="rotate(24 154 160)" fill="#4a1512" />
-            <path d="M138 151Q150 146 162 155" fill="none" stroke="#b5553c" stroke-width="5" stroke-linecap="round" />
-          </g>
-        )}
-        {art === 'tomato' && (
-          <g transform="translate(12 25) scale(.9)">
-            <path d="M120 146C160 132 184 158 178 190C172 222 146 234 120 230C94 234 68 222 62 190C56 158 80 132 120 146Z" fill="#e2321f" />
-            <path d="M172 160C186 206 150 240 104 230C150 224 172 200 164 150Z" fill="#a81616" />
-            <path d="M78 184C78 168 86 160 96 158" fill="none" stroke="#ffb09a" stroke-width="7" stroke-linecap="round" />
-            <path d="M120 150L88 140L108 138L102 122L120 134L142 120L134 138L156 144L132 148L126 164Z" fill="#3f8f35" />
-          </g>
-        )}
-        <text x="120" y="121" text-anchor="middle" fill={ink} font-size="33" class="t">Meema's</text>
-        <text x="120" y="263" text-anchor="middle" fill={ink} font-size={size} class="t">{name}</text>
+    <path d="M31 92V178C31 214 44 232 62 240Q120 258 178 240C196 232 209 214 209 178V92Z" fill={chutney} />
+    {art === 'coconut' && (
+      <g fill="none" stroke-width="3" stroke-linecap="round">
+        <path d="M52 112l5 2M96 121l4-3M150 119l5 2M188 111l3-3M70 230l5 2M118 241l5-2M160 234l4 2" stroke="#4d8b3a" />
+        <path d="M74 117h1M122 122h1M172 115h1M92 238h1M142 240h1" stroke="#7a3b12" stroke-width="5" />
       </g>
+    )}
+    <path d="M20 116Q120 144 220 116V206Q120 234 20 206Z" fill={label} />
+    <path d="M20 123Q120 151 220 123M20 199Q120 227 220 199" fill="none" stroke={ink} stroke-width="2" />
+    <g transform="translate(1 81) scale(.44)">
+      {art === 'coconut' && (
+        <g>
+          <circle cx="120" cy="190" r="50" fill="#6b3a1c" />
+          <path d="M82 157l-8-6M72 176l-9-2M72 204l-9 3M86 227l-6 7M158 157l8-6M168 204l9 3" stroke="#6b3a1c" stroke-width="5" stroke-linecap="round" />
+          <circle cx="122" cy="188" r="41" fill="#fffdf4" />
+          <ellipse cx="125" cy="192" rx="27" ry="25" fill="#d9d5c3" />
+          <path d="M100 194C102 178 114 168 130 168C146 170 152 182 151 192C144 180 134 176 124 177C112 178 104 184 100 194Z" fill="#b3ad97" />
+          <path d="M126 228C140 204 168 198 184 212C172 232 146 238 126 228Z" fill="#6fc247" />
+          <path d="M130 227Q156 214 180 213" fill="none" stroke="#2f7a2a" stroke-width="3" />
+        </g>
+      )}
+      {art === 'tamarind' && (
+        <g transform="translate(2 0)">
+          <path d="M58 184C54 160 80 152 88 168C98 152 124 156 124 174C138 164 158 176 154 192C172 188 182 208 168 218C158 226 146 220 142 212C128 220 114 212 112 200C98 206 86 200 84 190C74 196 62 194 58 184Z" fill="#c07a3c" />
+          <path d="M60 188C66 196 76 196 84 190C86 200 98 206 112 200C114 212 128 220 142 212C146 220 158 226 168 218C174 214 176 208 174 202C168 210 158 210 150 202C136 208 124 202 120 190C106 196 94 192 90 180C80 188 66 190 60 188Z" fill="#7d3f1a" />
+          <path d="M68 172Q74 164 81 168M98 170Q107 163 115 170" fill="none" stroke="#f0c08a" stroke-width="5" stroke-linecap="round" />
+          <path d="M124 168C124 146 144 138 164 146C160 164 142 174 124 168Z" fill="#6fc247" />
+          <path d="M128 166Q144 152 160 148" fill="none" stroke="#2f7a2a" stroke-width="3" />
+        </g>
+      )}
+      {art === 'tomato' && (
+        <g>
+          <path d="M120 146C160 132 184 158 178 190C172 222 146 234 120 230C94 234 68 222 62 190C56 158 80 132 120 146Z" fill="#e2321f" />
+          <path d="M172 160C186 206 150 240 104 230C150 224 172 200 164 150Z" fill="#a81616" />
+          <path d="M78 184C78 168 86 160 96 158" fill="none" stroke="#ffb09a" stroke-width="7" stroke-linecap="round" />
+          <path d="M120 150L88 140L108 138L102 122L120 134L142 120L134 138L156 144L132 148L126 164Z" fill="#3f8f35" />
+        </g>
+      )}
     </g>
-    <rect x="28" y="48" width="184" height="342" fill={`url(#${id}-shade)`} />
-    <path d="M52 134C58 120 76 114 90 106" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6" />
-    <path d="M48 344V362" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5" />
+    <g fill={ink} text-anchor="middle" class="t" font-size="22">
+      <text x="149" y="168">Meema's</text>
+      <text x="149" y="192" font-size="21">{name}</text>
+    </g>
+    <rect x="20" y="80" width="200" height="200" fill={`url(#${id}-shade)`} />
+    <path d="M58 248Q120 268 182 248" fill="none" stroke="#fff" stroke-width="3" opacity=".6" />
+    <path d="M62 263Q120 280 178 263" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 4" opacity=".55" />
+    <path d="M40 106V114M40 216C44 226 50 232 56 236" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" />
+    <path d="M20 84Q120 116 220 84V92Q120 124 20 92Z" fill="#1a0010" opacity=".2" />
   </g>
-  <rect x="85" y="48" width="70" height="9" rx="4" fill="#d8cbb4" />
-  <rect x="82" y="6" width="76" height="43" rx="7" fill={label} />
-  <path d="M94 16V42M106 16V42M118 16V42M130 16V42M142 16V42" stroke={ink} stroke-width="2" opacity=".35" />
-  <rect x="82" y="6" width="76" height="43" rx="7" fill={`url(#${id}-shade)`} />
+  <path d="M16 36V80Q17 86 22 88Q120 116 218 88Q223 86 224 80V36Z" fill={`url(#${id}-lid)`} />
+  <ellipse cx="120" cy="35" rx="104" ry="29" fill="#fffaf0" />
+  <ellipse cx="120" cy="34" rx="95" ry="24" fill="#f3e8d2" />
+  <path d="M44 34C52 20 84 14 112 13C92 22 74 32 66 46C54 44 46 40 44 34Z" fill="#fff" opacity=".75" />
 </svg>
 <style>
   svg { display: block; width: 100%; height: auto; }

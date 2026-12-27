@@ -33,10 +33,10 @@ nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 5px; 
 h1 { font-size: clamp(46px, 6.6vw, 88px); }
 .words p { font-size: 20px; margin: 22px 0 28px; max-width: 34ch; }
 
-.bottles { align-self: end; display: flex; justify-content: center; align-items: flex-end; gap: 3%; margin-bottom: -22px; }
-.bottles div { flex: 0 1 27%; }
+.bottles { align-self: end; display: flex; justify-content: center; align-items: flex-end; gap: 0; margin-bottom: 26px; }
+.bottles div { flex: 0 1 32%; }
 .bottles div:nth-child(1) { transform: rotate(-4deg); }
-.bottles div:nth-child(2) { flex-basis: 32%; }
+.bottles div:nth-child(2) { flex-basis: 37%; }
 .bottles div:nth-child(3) { transform: rotate(4deg); }
 
 .intro { background: var(--pink); color: #fff; padding-block: clamp(36px, 5vw, 60px); display: grid; gap: 12px; }
@@ -44,7 +44,7 @@ h1 { font-size: clamp(46px, 6.6vw, 88px); }
 .fields article { padding: 44px clamp(18px, 3vw, 44px) 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .fields h3 { font-size: 30px; }
 .fields p { flex: 1; margin-bottom: 10px; }
-.one { width: min(56%, 180px); align-self: center; margin-bottom: 14px; }
+.one { width: min(72%, 230px); align-self: center; margin-bottom: 14px; }
 
 .how { background: var(--plum); color: #fff3e0; }
 .how ol { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
@@ -91,7 +91,7 @@ footer { background: var(--plum); color: #fff3e0; padding-block: 28px !important
   .hero, .order { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 8px; min-height: 0; }
   .words { padding-bottom: 12px; }
-  .bottles { margin-bottom: -14px; }
+  .bottles { margin-bottom: 16px; }
   .how ol { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 @media (max-width: 460px) { .pair { grid-template-columns: minmax(0, 1fr); } nav a[href='#markets'] { display: none; } }
