@@ -2,6 +2,8 @@
   "name": "meemas-chutney-orders",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
   "vars": { "ALLOWED_ORIGIN": "https://nustart071.github.io" }
   // Secrets, set with `npx wrangler secret put NAME` and never saved in this repo:
   //   TURNSTILE_SECRET  the widget's secret key

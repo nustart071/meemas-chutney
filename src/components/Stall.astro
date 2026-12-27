@@ -1,0 +1,34 @@
+---
+// A spice stall: turmeric, chili, cumin and cloves in sacks, with coconuts and tomatoes.
+const stripes = Array.from({ length: 16 }, (_, i) => i);
+const sacks = [
+  { x: 110, c: '#f2a900', d: '#cf8600' }, { x: 290, c: '#c4241a', d: '#941410' },
+  { x: 470, c: '#a8712f', d: '#7f5120' }, { x: 650, c: '#5b2a1a', d: '#3b170f' },
+];
+---
+<svg class="stall-art" viewBox="0 0 1200 430" role="img" aria-label="A spice market stall with sacks of turmeric, chili, cumin and cloves">
+  <path d="M60 90V400M1140 90V400" stroke="#6b2f1a" stroke-width="16" />
+  <rect x="60" y="100" width="1080" height="210" fill="#0b6a74" />
+  <g transform="translate(1010 120)"><path d="M0-20V20" stroke="#6b2f1a" stroke-width="6" />
+    {[-34, -17, 0, 17, 34].map((x) => <path d={`M${x * 0.4} 14C${x - 16} 34 ${x - 12} 66 ${x + 4} 82C${x + 12} 66 ${x + 12} 34 ${x * 0.4 + 8} 14Z`} fill="#ffd23f" stroke="#cf9a10" stroke-width="2" />)}</g>
+  <g transform="translate(870 118)">{[-30, 0, 30].map((x) => <path d={`M${x} 0C${x - 18} 26 ${x - 10} 60 ${x + 6} 74C${x + 6} 50 ${x + 14} 26 ${x} 0Z`} fill="#e2321f" />)}<path d="M-34 0H34" stroke="#fff3d6" stroke-width="4" /></g>
+  {sacks.map(({ x, c, d }) => (
+    <g>
+      <path d={`M${x + 8} 246C${x + 40} 200 ${x + 58} 160 ${x + 75} 158C${x + 92} 160 ${x + 112} 200 ${x + 142} 246Z`} fill={c} />
+      <path d={`M${x + 75} 158C${x + 92} 160 ${x + 112} 200 ${x + 142} 246H${x + 96}C${x + 98} 210 ${x + 90} 180 ${x + 75} 158Z`} fill={d} />
+      <path d={`M${x} 246H${x + 150}C${x + 160} 280 ${x + 156} 310 ${x + 148} 330H${x + 2}C${x - 6} 310 ${x - 10} 280 ${x} 246Z`} fill="#d9b27a" />
+      <path d={`M${x + 104} 246H${x + 150}C${x + 160} 280 ${x + 156} 310 ${x + 148} 330H${x + 100}C${x + 112} 300 ${x + 112} 270 ${x + 104} 246Z`} fill="#b98d55" />
+      <rect x={x - 6} y="238" width="162" height="18" rx="9" fill="#efd2a0" />
+    </g>
+  ))}
+  <g>
+    <circle cx="862" cy="238" r="26" fill="#7b3f1a" /><circle cx="916" cy="238" r="26" fill="#6b3414" /><circle cx="888" cy="206" r="26" fill="#8a4a22" />
+    <circle cx="916" cy="238" r="18" fill="#fffdf4" />
+    <g fill="#e2321f"><circle cx="1012" cy="240" r="22" /><circle cx="1052" cy="240" r="22" /><circle cx="1092" cy="240" r="22" /><circle cx="1032" cy="212" r="22" /><circle cx="1072" cy="212" r="22" /></g>
+    <path d="M1024 194l8 6 8-6M1064 194l8 6 8-6" stroke="#3f8f35" stroke-width="5" fill="none" />
+    <path d="M826 256H954L940 330H840ZM980 256H1122L1108 330H994Z" fill="#c98f4a" />
+    <path d="M832 280H948M836 304H944M986 280H1116M990 304H1112" stroke="#8f5f2a" stroke-width="5" stroke-dasharray="14 7" />
+  </g>
+  {stripes.map((i) => <path d={`M${40 + i * 70} 20H${110 + i * 70}V100A35 30 0 0 1 ${40 + i * 70} 100Z`} fill={i % 2 ? '#fff3d6' : '#b3124f'} />)}
+  <path d="M40 20H1160V36H40Z" fill="#1a0010" opacity=".15" />
+</svg>

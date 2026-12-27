@@ -1,4 +1,4 @@
-:root { color-scheme: light; --mango: #ffb81c; --plum: #3a0a24; --pink: #b3124f; --white: #fff; --err: #b00020; }
+:root { color-scheme: light; --mango: #ffb81c; --plum: #1e1a4d; --pink: #b3124f; --white: #fff; --err: #b00020; }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
@@ -97,3 +97,22 @@ footer { background: var(--plum); color: #fff3e0; padding-block: 28px !important
 @media (max-width: 460px) { .pair { grid-template-columns: minmax(0, 1fr); } nav a[href='#markets'] { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 #count:empty { display: none; }
+
+/* India and Tanzania: scenes, kanga borders and block print */
+.hero { position: relative; background: linear-gradient(#ffb81c 25%, #ff8f3a); padding-bottom: 64px; }
+.hero::after { content: ''; background: url('../assets/kanga.svg') center / 96px 64px repeat-x; }
+.hero::after { position: absolute; inset: auto 0 0; height: 64px; }
+.scene { position: absolute; left: 0; bottom: 64px; width: 100%; height: calc(100% - 64px); }
+.words, .bottles { position: relative; z-index: 1; }
+.bottles { margin-bottom: -30px; }
+.fields article { background-image: url('../assets/buti.svg') !important; }
+.coast { background: #a5ded3; overflow: hidden; }
+.coast .band { padding-bottom: 12px; display: grid; gap: 16px; }
+.coast p { font-size: 19px; }
+.coast-art { display: block; width: 100%; height: clamp(150px, 31vw, 440px); }
+.markets { display: block; }
+.markets .band { display: grid; gap: 18px; padding-bottom: 28px; }
+.stall-art { display: block; width: min(1200px, 100%); height: auto; margin: 0 auto; }
+.markets::after { content: ''; display: block; height: 64px; margin-top: -8.4vw; position: relative; background: url('../assets/kanga.svg') center / 96px 64px repeat-x; }
+@media (min-width: 1200px) { .markets::after { margin-top: -100px; height: 100px; background-size: 150px 100px; } }
+@media (max-width: 760px) { .scene { height: 270px; } .hero { min-height: 0; } }

@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Bottle from '../components/Bottle.astro';
+import Savanna from '../components/Savanna.astro';
+import Coast from '../components/Coast.astro';
+import Stall from '../components/Stall.astro';
 import { site, social, markets, menuNote, flavors, orderForm } from '../data/site';
 const links = Object.entries({ Instagram: social.instagram, Facebook: social.facebook, TikTok: social.tiktok }).filter(([, url]) => url);
 const f = orderForm.fields;
@@ -18,6 +21,7 @@ const f = orderForm.fields;
 
   <main id="top">
     <section class="hero band">
+      <Savanna />
       <div class="words">
         <h1>{site.name}</h1>
         <p>Pick your bottles now and pay nothing today. We'll get in touch to confirm the price and pickup.</p>
@@ -43,6 +47,14 @@ const f = orderForm.fields;
           </article>
         ))}
       </div>
+    </section>
+
+    <section class="coast" aria-labelledby="coast-h">
+      <div class="band">
+        <h2 id="coast-h">From both sides of the Indian Ocean</h2>
+        <p>For centuries, dhows carried spices, cloth and recipes between India and the Tanzanian coast. Chutney is at home on both shores, beside dosa and samosas or mishkaki and chapati.</p>
+      </div>
+      <Coast />
     </section>
 
     <section class="how band" aria-labelledby="how-h">
@@ -101,7 +113,8 @@ const f = orderForm.fields;
       </div>
     </section>
 
-    <section id="markets" class="markets band" aria-labelledby="markets-h">
+    <section id="markets" class="markets" aria-labelledby="markets-h">
+      <div class="band">
       <h2 id="markets-h">Find us at the market</h2>
       {markets.length ? (
         <ul>{markets.map((m) => <li><strong>{m.day}</strong><span>{m.time}</span><span>{m.place}</span></li>)}</ul>
@@ -109,6 +122,8 @@ const f = orderForm.fields;
         <p>We're planning our first farmers market dates and will post them here. Until then, <a href="#order">send an order request</a>.</p>
       )}
       {links.length > 0 && <p class="links">{links.map(([name, url]) => <a href={url}>{name}</a>)}</p>}
+      </div>
+      <Stall />
     </section>
   </main>
 
