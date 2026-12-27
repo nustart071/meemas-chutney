@@ -1,0 +1,9 @@
+{
+  "name": "meemas-chutney-orders",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "vars": { "ALLOWED_ORIGIN": "https://nustart071.github.io" }
+  // Secrets, set with `npx wrangler secret put NAME` and never saved in this repo:
+  //   TURNSTILE_SECRET  the widget's secret key
+  //   ORDER_FORM        JSON: {"action": "<Google Form formResponse address>", "fields": {"name": "entry.123", ...}}
+}
