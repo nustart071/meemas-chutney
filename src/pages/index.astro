@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Can from '../components/Can.astro';
+import Bottle from '../components/Bottle.astro';
 import { site, social, markets, sampleMenu, flavors, orderForm } from '../data/site';
 const links = Object.entries({ Instagram: social.instagram, Facebook: social.facebook, TikTok: social.tiktok }).filter(([, url]) => url);
 const f = orderForm.fields;
 ---
-<Base title="Meema's Chutney | Order by the can">
+<Base title="Meema's Chutney | Order by the bottle">
   <a class="skip" href="#order">Skip to the order form</a>
   <header class="top">
     <a class="logo" href="#top">Meema's</a>
@@ -20,23 +20,23 @@ const f = orderForm.fields;
     <section class="hero band">
       <div class="words">
         <h1>{site.name}</h1>
-        <p>Pick your cans now and pay nothing today. We'll get in touch to confirm the price and pickup.</p>
+        <p>Pick your bottles now and pay nothing today. We'll get in touch to confirm the price and pickup.</p>
         <a class="btn" href="#order">Start an order</a>
       </div>
-      <div class="cans">
-        {flavors.slice(0, 3).map((x) => <div><Can {...x} id={`hero-${x.id}`} /></div>)}
+      <div class="bottles">
+        {flavors.slice(0, 3).map((x) => <div><Bottle {...x} id={`hero-${x.id}`} /></div>)}
       </div>
     </section>
 
     <section id="flavors" class="flavors" aria-labelledby="flavors-h">
       <div class="band intro">
-        <h2 id="flavors-h">{sampleMenu ? 'What we might be canning' : 'What we’re canning'}</h2>
+        <h2 id="flavors-h">{sampleMenu ? 'What we might be bottling' : 'What we’re bottling'}</h2>
         {sampleMenu && <p>This is a sample menu while we settle on the first batch. Sizes and prices are still to come.</p>}
       </div>
       <div class="fields">
         {flavors.map((x) => (
           <article style={`background:${x.field};color:${x.text}`}>
-            <div class="one"><Can {...x} id={`menu-${x.id}`} /></div>
+            <div class="one"><Bottle {...x} id={`menu-${x.id}`} /></div>
             <h3>{x.name}</h3>
             <p>{x.about}<br />{x.goodWith}</p>
             <a class="btn line" href="#order" data-add={x.id}>Add {x.name.toLowerCase()}</a>
@@ -48,7 +48,7 @@ const f = orderForm.fields;
     <section class="how band" aria-labelledby="how-h">
       <h2 id="how-h">How ordering works</h2>
       <ol>
-        <li><h3>Tell us what you'd like</h3><p>Choose your cans and leave your details. It's a request, so there's nothing to pay.</p></li>
+        <li><h3>Tell us what you'd like</h3><p>Choose your bottles and leave your details. It's a request, so there's nothing to pay.</p></li>
         <li><h3>We get in touch</h3><p>We'll confirm the price, what's available and when it will be ready.</p></li>
         <li><h3>Get your chutney</h3><p>We'll arrange pickup or delivery with you before you pay.</p></li>
       </ol>
@@ -56,7 +56,7 @@ const f = orderForm.fields;
 
     <section id="order" class="order band" aria-labelledby="order-h">
       <div>
-        <h2 id="order-h">Order your cans</h2>
+        <h2 id="order-h">Order your bottles</h2>
         <p>No payment now. You can change or cancel when we contact you.</p>
         <p>Have a food allergy? Put it in the notes so we can go over the ingredients with you first.</p>
       </div>
@@ -150,7 +150,7 @@ const f = orderForm.fields;
 
   function check() {
     let first: HTMLElement | undefined;
-    if (!count()) { say('order', 'Choose at least one can.'); first = qtys[0]; }
+    if (!count()) { say('order', 'Choose at least one bottle.'); first = qtys[0]; }
     for (const [id, text] of [['name', 'Enter your name.'], ['email', 'Enter an email like name@example.com.'], ['area', 'Enter your town or ZIP.']]) {
       const el = $<HTMLInputElement>(id);
       el.value = el.value.trim();

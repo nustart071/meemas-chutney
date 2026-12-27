@@ -3,7 +3,7 @@
 export const site = {
   name: "Meema's Chutney",
   description:
-    "Chutney by the can. Tell us which flavors you'd like and we'll contact you when your order is ready.",
+    "Chutney by the bottle. Tell us which flavors you'd like and we'll contact you when your order is ready.",
 };
 
 // Leave a link empty ('') to hide it. Use full addresses, e.g. 'https://instagram.com/yourname'
@@ -27,8 +27,9 @@ export const flavors: {
   about: string;
   goodWith: string;
   art: Art;
-  label: string; // can label color
-  ink: string; // can lettering color
+  label: string; // label and cap color
+  ink: string; // label lettering color
+  chutney: string; // color of the chutney in the glass
   field: string; // section background color
   text: string; // section text color
 }[] = [
@@ -37,6 +38,7 @@ export const flavors: {
     name: 'Mango',
     about: 'Sweet, golden and a little sharp.',
     goodWith: 'Good with cheese, curry or a grilled sandwich.',
+    chutney: '#f08a12',
     art: 'mango',
     label: '#b3124f',
     ink: '#fff3d6',
@@ -48,6 +50,7 @@ export const flavors: {
     name: 'Tamarind date',
     about: 'Dark, sticky and sweet and sour.',
     goodWith: 'Good with samosas, fries or roast vegetables.',
+    chutney: '#4a1a10',
     art: 'tamarind',
     label: '#0b7468',
     ink: '#fff3d6',
@@ -59,6 +62,7 @@ export const flavors: {
     name: 'Tomato',
     about: 'Bright, savory and warmly spiced.',
     goodWith: 'Good with eggs, burgers or plain rice.',
+    chutney: '#c22a18',
     art: 'tomato',
     label: '#ffd23f',
     ink: '#6b0f1a',
