@@ -71,19 +71,9 @@ export const flavors: {
   },
 ];
 
-// The Google Form behind the order form.
-// These IDs are public by design. If you delete or re-create a question
-// in Google Forms, its ID changes and must be updated here.
-export const orderForm = {
-  action:
-    'https://docs.google.com/forms/d/e/1FAIpQLSegJ7qB89PpaoGwMWH8W0cBsOAGM57EMxKH24vq_HITL3cs7w/formResponse',
-  fields: {
-    name: 'entry.1030890877',
-    phone: 'entry.1391241209',
-    email: 'entry.1275644534',
-    order: 'entry.2115813478',
-    area: 'entry.111759282',
-    foundUs: 'entry.106326775',
-    notes: 'entry.1400615267',
-  },
+// Orders go to the Cloudflare Worker in /worker, which runs the Turnstile bot check
+// and then saves them to a private Google Form. Both values here are public by design.
+export const orders = {
+  endpoint: 'https://meemas-chutney-orders.patient-night-08e7.workers.dev',
+  turnstileSiteKey: '0x4AAAAAAHElxsPxkGQi_01P',
 };
