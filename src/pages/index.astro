@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
 import Bottle from '../components/Bottle.astro';
 import Savanna from '../components/Savanna.astro';
 import Coast from '../components/Coast.astro';
@@ -11,7 +12,7 @@ const f = orderForm.fields;
 <Base title="Meema's Chutney | Order by the bottle">
   <a class="skip" href="#order">Skip to the order form</a>
   <header class="top">
-    <a class="logo" href="#top">Meema's</a>
+    <a class="logo" href="#top"><Logo /></a>
     <nav aria-label="Main">
       <a href="#flavors">Flavors</a>
       <a href="#markets">Markets</a>
@@ -127,7 +128,7 @@ const f = orderForm.fields;
     </section>
   </main>
 
-  <footer class="band"><span class="logo">Meema's</span><span>© {new Date().getFullYear()} {site.name}</span></footer>
+  <footer class="band"><span class="logo"><Logo /></span><span>© {new Date().getFullYear()} {site.name}</span></footer>
 </Base>
 
 <script>
