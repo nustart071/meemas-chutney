@@ -96,7 +96,10 @@ function buildEmail(name, items) {
           <p style="margin:0;font:400 16px/1.6 ${sans};color:#1e1a4d;">Need to change something, or have a food allergy? Just reply to this email.</p>
         </td></tr>
         <tr><td style="background:#1e1a4d;border-top:6px solid #c4241a;padding:24px 30px;" align="center">
-          <p style="margin:0 0 6px;font:400 24px/1.2 ${serif};color:#ffb81c;">Meema's Chutney</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto 12px;"><tr>
+            <td style="padding-right:12px;"><img src="${SITE}logo.png" width="64" height="64" alt="" style="display:block;width:64px;height:64px;border:0;"></td>
+            <td style="font:400 24px/1.2 ${serif};color:#ffb81c;">Meema's Chutney</td>
+          </tr></table>
           <p style="margin:0;font:400 14px/1.5 ${sans};color:#fff3e0;">You got this email because this address was used to order at<br><a href="${SITE}" style="color:#ffd23f;">our website</a>. If that wasn't you, you can ignore it.</p>
         </td></tr>
       </table>
